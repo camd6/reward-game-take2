@@ -1,0 +1,33 @@
+<% layout('layout') -%>
+<section class="card dashboard-card">
+  <div class="profile">
+    <img class="avatar large" src="<%= user.photo || 'https://picsum.photos/seed/'+user._id+'/96/96' %>" alt="avatar" />
+    <div class="info">
+      <h2><%= user.username %></h2>
+      <p><%= user.email %></p>
+      <div class="stats">
+        <span class="points"><strong><span id="points"><%= user.points %></span></strong> pts</span>
+        <span class="streak"><strong id="streak"><%= user.dailyStreak %></strong> streak</span>
+        <span class="rank"><strong id="rank"><%= user.rank %></strong></span>
+      </div>
+      <form id="goldForm" method="POST" action="/points/increment" class="inline-form">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button id="goldBtn" class="btn gold">+1 Point (gold)</button>
+      </form>
+    </div>
+  </div>
+
+  <section class="edit-profile">
+    <h3>Edit Profile</h3>
+    <form method="POST" action="/profile/edit">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label>Username
+        <input type="text" name="username" value="<%= user.username %>" />
+      </label>
+      <label>Photo URL
+        <input type="url" name="photo" value="<%= user.photo %>" />
+      </label>
+      <button class="btn" type="submit">Save</button>
+    </form>
+  </section>
+</section>

@@ -1,0 +1,10 @@
+<nav class="nav">
+  <a class="<%= (currentPath === '/') ? 'active' : '' %>" href="/">Home</a>
+  <a class="<%= (currentPath === '/leaderboard') ? 'active' : '' %>" href="/leaderboard">Leaderboard</a>
+  <% if (user) { %>
+    <a href="/dashboard">Dashboard</a>
+    <% if (user.role === 'host') { %>
+      <a href="/host-panel">Host Panel</a>
+    <% } %>
+  <% } %>
+</nav>

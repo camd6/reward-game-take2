@@ -1,0 +1,36 @@
+<% layout('layout') -%>
+<section class="card leaderboard-card">
+  <h2>Leaderboard</h2>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Pos</th>
+        <th>Player</th>
+        <th>Photo</th>
+        <th>Points</th>
+        <th>Streak</th>
+        <th>Rank</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(function(u, idx){ %>
+        <tr class="<%= (currentUser && currentUser._id == u._id) ? 'highlight' : '' %>">
+          <td><%= ((pagination.page -1) * pagination.limit) + idx + 1 %></td>
+          <td><a href="/profile/<%= u._id %>"><%= u.username %></a></td>
+          <td><img class="avatar" src="<%= u.photo || 'https://picsum.photos/seed/'+u._id+'/48/48' %>" /></td>
+          <td><%= u.points %></td>
+          <td><%= u.dailyStreak %></td>
+          <td><%= u.rank %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <div class="pagination">
+    <% if (pagination.page > 1) { %>
+      <a href="?page=<%= pagination.page - 1 %>&limit=<%= pagination.limit %>" class="btn">Prev</a>
+    <% } %>
+    <% if (pagination.page * pagination.limit < pagination.total) { %>
+      <a href="?page=<%= pagination.page + 1 %>&limit=<%= pagination.limit %>" class="btn">Next</a>
+    <% } %>
+  </div>
+</section>

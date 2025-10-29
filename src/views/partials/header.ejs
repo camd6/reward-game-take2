@@ -1,0 +1,18 @@
+<header class="site-header">
+  <div class="brand"><a href="/">RankBoard</a></div>
+  <nav class="top-nav">
+    <a href="/">Home</a>
+    <a href="/leaderboard">Leaderboard</a>
+    <% if (user) { %>
+      <a href="/dashboard">Dashboard</a>
+      <% if (user.role === 'host') { %>
+        <a href="/host-panel">Host Panel</a>
+      <% } %>
+      <a href="/logout">Logout</a>
+      <span class="avatar"><img src="<%= user.photo || 'https://picsum.photos/seed/avatar/32/32' %>" alt="avatar" /></span>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/signup">Sign Up</a>
+    <% } %>
+  </nav>
+</header>

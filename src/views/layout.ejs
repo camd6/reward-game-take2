@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title><%= title || 'App' %></title>
+    <link rel="stylesheet" href="/public/css/style.css" />
+    <meta name="theme-color" content="#0f0f11" />
+  </head>
+  <body>
+    <div class="app">
+      <%- include('partials/header', { user: currentUser }) %>
+      <main class="container">
+        <%- include('partials/messages') %>
+        <%- body %>
+      </main>
+      <%- include('partials/footer') %>
+    </div>
+    <script>
+      window.CSRF = '<%= csrfToken %>';
+      window.CURRENT_USER = <%- JSON.stringify(currentUser || null) %>;
+    </script>
+    <script src="/public/js/dashboard.js"></script>
+    <script src="/public/js/host-panel.js"></script>
+  </body>
+</html>

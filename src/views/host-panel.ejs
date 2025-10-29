@@ -1,0 +1,79 @@
+<% layout('layout') -%>
+<section class="card host-card">
+  <h2>Host Panel</h2>
+  <form method="GET" action="/host-panel">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  </form>
+  <table class="table">
+    <thead>
+      <tr>
+        <th>Google ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Photo</th>
+        <th>Points</th>
+        <th>Streak</th>
+        <th>Role</th>
+        <th>Rank</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(function(u){ %>
+        <tr>
+          <td><%= u.googleId || '—' %></td>
+          <td><%= u.username %></td>
+          <td><%= u.email %></td>
+          <td><img class="avatar" src="<%= u.photo || 'https://picsum.photos/seed/'+u._id+'/32/32' %>" /></td>
+          <td>
+            <form method="POST" action="/host/users/<%= u._id %>/points" class="inline-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <input type="number" name="delta" value="0" />
+              <input type="text" name="reason" placeholder="Reason" />
+              <button class="btn" type="submit">Apply</button>
+            </form>
+          </td>
+          <td>
+            <form method="POST" action="/host/users/<%= u._id %>/edit" class="inline-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <input type="number" name="dailyStreak" value="<%= u.dailyStreak %>" min="0" />
+              <button class="btn" type="submit">Save</button>
+            </form>
+          </td>
+          <td>
+            <form method="POST" action="/host/users/<%= u._id %>/promote" class="inline-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <select name="role">
+                <option value="user" <%= u.role==='user' ? 'selected' : '' %>>User</option>
+                <option value="admin" <%= u.role==='admin' ? 'selected' : '' %>>Admin</option>
+                <option value="host" <%= u.role==='host' ? 'selected' : '' %>>Host</option>
+              </select>
+              <button class="btn" type="submit">Set</button>
+            </form>
+          </td>
+          <td><%= u.rank %></td>
+          <td>
+            <form method="POST" action="/host/users/<%= u._id %>/report-cheater" class="inline-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <input type="url" name="evidenceUrl" placeholder="Evidence URL" />
+              <input type="text" name="notes" placeholder="Notes" />
+              <button class="btn" type="submit">Report</button>
+            </form>
+            <form method="POST" action="/host/users/<%= u._id %>?_method=DELETE" class="inline-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <button class="btn danger" type="submit" onclick="return confirm('Delete user?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <div class="pagination">
+    <% if (pagination.page > 1) { %>
+      <a href="?page=<%= pagination.page - 1 %>" class="btn">Prev</a>
+    <% } %>
+    <% if (pagination.page * pagination.limit < pagination.total) { %>
+      <a href="?page=<%= pagination.page + 1 %>" class="btn">Next</a>
+    <% } %>
+  </div>
+</section>

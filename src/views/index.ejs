@@ -1,0 +1,29 @@
+<% layout('layout') -%>
+<section class="hero card">
+  <h1>Welcome to RankBoard</h1>
+  <p>Compete, earn points, climb the ranks.</p>
+  <div class="cta">
+    <% if (!currentUser) { %>
+      <a class="btn btn-primary" href="/signup">Get Started</a>
+      <a class="btn" href="/login">Login</a>
+    <% } else { %>
+      <a class="btn btn-primary" href="/dashboard">Go to Dashboard</a>
+    <% } %>
+  </div>
+</section>
+
+<section class="leader-preview card">
+  <h2>Top Players</h2>
+  <ul class="leader-list">
+    <% top.forEach(function(u, i){ %>
+      <li>
+        <span class="pos"><%= i+1 %></span>
+        <img class="avatar" src="<%= u.photo || 'https://picsum.photos/seed/'+u._id+'/48/48' %>" />
+        <strong><%= u.username %></strong>
+        <span class="points"><%= u.points %> pts</span>
+        <span class="rank"><%= u.rank %></span>
+      </li>
+    <% }) %>
+  </ul>
+  <a href="/leaderboard" class="btn">View Full Leaderboard</a>
+</section>
